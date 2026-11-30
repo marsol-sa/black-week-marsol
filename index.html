@@ -58,4 +58,13 @@ a.sort((x,y)=>x.a-y.a||(s=='p1'?x.f-y.f:s=='p2'?y.f-x.f:y.d-x.d));
 const nd=D.filter(x=>!x.a).length;$('cnt').textContent=a.length+' equipos mostrados · '+nd+' de '+D.length+' disponibles ('+(D.length-nd)+' agotados)';
 $('g').innerHTML=a.length?a.map(x=>'<article class="c'+(x.a?' ag':'')+'"><div class="top"><span class="br">'+x.m+'</span>'+(x.a?'<span class="ago">AGOTADO</span>':'<span class="off">-'+x.d+'%</span>')+'</div><h3>'+x.t+'</h3><div class="m">'+x.c+' · <span class="st">'+x.e+'</span>'+(x.s?'<br>Serie: '+x.s:'')+'</div><div class="p"><del>'+fmt(x.l)+'</del><br><b>'+fmt(x.f)+'</b> <small>neto</small></div>'+(x.a?'<span class="dis">Vendido</span>':'<a href="https://wa.me/56991342472?text='+encodeURIComponent('Hola, me interesa el equipo del outlet: '+x.t+(x.s?' (serie '+x.s+')':''))+'" target="_blank" rel="noopener">Consultar por este equipo</a>')+'</article>').join(''):'<p class="empty">No encontramos equipos con esos filtros.</p>'}
 ['q','fm','fc','fe','so','fa'].forEach(i=>$(i).addEventListener('input',R));R();
-</script></body></html>
+</script></body><script>
+document.getElementById('g').addEventListener('click', function(e){
+  var a = e.target.closest('a'); if(!a) return;
+  var card = a.closest('.c');
+  gtag('event', 'consulta_whatsapp', {
+    equipo: card.querySelector('h3').textContent,
+    marca: card.querySelector('.br').textContent
+  });
+});
+</script></html>
